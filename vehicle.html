@@ -173,6 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
+  <script src="autoscan.js"></script>
 </head>
 <body class="bg-light-background text-light-on-surface font-body antialiased">
   <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -183,9 +184,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
       </a>
       <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">תעודת זהות רכב</h1>
-      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">הדגמה</span>
-      </span>
+      <span class="w-9"></span>
     </header>
 
     <!-- Sub-Navigation Tabs (Screens 4 / 5 / 6) -->
@@ -205,11 +204,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Main Content -->
     <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+<section id="pageState" hidden class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-xl flex flex-col items-center text-center gap-gutter-md"></section>
+<div id="pageContent" hidden class="flex flex-col gap-gutter-lg">
+
 
       <!-- Vehicle Hero Card -->
       <section class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm overflow-hidden">
         <div class="relative h-44 bg-light-surface-container-low">
-          <img id="carImg" src="images/vehicle.jpg" alt="תמונת המחשה של הרכב" class="w-full h-full object-cover">
+          <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-light-primary to-light-secondary"><span class="material-symbols-outlined text-white/90 text-[72px]" aria-hidden="true">directions_car</span></div>
           <div class="absolute top-gutter-md right-gutter-md">
             <span id="licenseBadge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shadow-sm">
               <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
@@ -224,7 +226,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p id="carSubtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">דגם Executive • שנת 2022</p>
           </div>
           <div class="px-gutter-md py-gutter-xs rounded-sm bg-plate-yellow border border-light-primary text-on-plate-yellow">
-            <span id="carPlate" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">48-291-702</span>
+            <span id="carPlate" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">—</span>
           </div>
         </div>
       </section>
@@ -250,7 +252,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="specColor" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">כחול עמוק</span>
           </div>
           <div class="bg-light-surface rounded-md border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">נפח מנוע</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">דגם מנוע</span>
             <span id="specEngine" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface tabular-nums">1,998 סמ״ק</span>
           </div>
           <div class="bg-light-surface rounded-md border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
@@ -258,7 +260,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span id="specFuel" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">בנזין</span>
           </div>
           <div class="bg-light-surface rounded-md border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">סוג הנעה</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">רמת גימור</span>
             <span id="specDrive" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">4x2 קדמית</span>
           </div>
           <div class="bg-light-surface rounded-md border border-light-outline-variant/60 p-gutter-md flex flex-col gap-gutter-xs">
@@ -276,23 +278,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
         <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-outline-variant/40">
           <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">תאריך רישוי (עלייה לכביש)</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">עלייה לכביש</span>
             <span id="specRegDate" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface text-right tabular-nums">14.08.2022</span>
           </div>
           <div class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">תוקף רישוי (טסט)</span>
-            <span id="specValidUntil" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success text-right tabular-nums">14.08.2027</span>
+            <span id="specValidUntil" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success text-right tabular-nums">—</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs col-span-2">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">טסט אחרון</span>
+            <span id="specLastTest" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface text-right tabular-nums">—</span>
           </div>
         </div>
       </section>
 
-      <!-- Save & Demo Notice -->
+      <p class="font-label text-label-sm text-light-on-surface-variant text-center">מקור הנתונים: מאגר כלי הרכב של משרד התחבורה (data.gov.il)</p>
+      <!-- Save Notice -->
       <div class="flex items-center justify-between gap-gutter-md bg-light-surface-container rounded-md p-gutter-md">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">הרכב נשמר אוטומטית בהיסטוריית הסריקות</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">הרכב נשמר בהיסטוריית הסריקות במכשיר זה</span>
         <a href="scans.html" class="font-label text-label-sm text-light-secondary hover:underline whitespace-nowrap">צפה בהיסטוריה</a>
       </div>
 
-    </main>
+    </div>
+</main>
 
     <!-- Bottom Navigation -->
     <nav aria-label="ניווט ראשי" class="fixed bottom-0 inset-x-0 max-w-[390px] mx-auto bg-light-surface border-t border-light-outline-variant/60 px-gutter-md py-gutter-sm z-40">
@@ -319,53 +327,39 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    (function() {
-      const DB = {
-        '48-291-702': {
-          make: 'מאזדה', model: 'CX-5 Executive', year: '2022', color: 'כחול עמוק',
-          engine: '1,998 סמ״ק', fuel: 'בנזין', drive: '4x2 קדמית', ownership: 'פרטית',
-          regDate: '14.08.2022', validUntil: '14.08.2027', img: 'images/vehicle.jpg'
-        },
-        '81-405-303': {
-          make: 'יונדאי', model: 'איוניק 5 Prestige', year: '2023', color: 'לבן פנינה',
-          engine: 'חשמלי (228 כ״ס)', fuel: 'חשמל', drive: 'אחורית (RWD)', ownership: 'פרטית',
-          regDate: '03.11.2023', validUntil: '03.11.2027', img: 'images/vehicle.jpg'
-        },
-        '23-714-901': {
-          make: 'טויוטה', model: 'קורולה הייבריד', year: '2021', color: 'אפור כסוף',
-          engine: '1,798 סמ״ק', fuel: 'היברידי (בנזין/חשמל)', drive: 'קדמית (FWD)', ownership: 'ליסינג לשעבר',
-          regDate: '22.05.2021', validUntil: '22.05.2027', img: 'images/vehicle.jpg'
-        },
-        '65-118-502': {
-          make: 'סקודה', model: 'אוקטביה Ambition', year: '2020', color: 'שחור מטאלי',
-          engine: '1,498 סמ״ק', fuel: 'בנזין', drive: 'קדמית (FWD)', ownership: 'פרטית',
-          regDate: '10.02.2020', validUntil: '10.02.2027', img: 'images/vehicle.jpg'
-        }
-      };
-
-      const params = new URLSearchParams(window.location.search);
-      let plate = params.get('plate');
-      if (!plate) {
-        try { plate = localStorage.getItem('autoscan_active_plate') || '48-291-702'; } catch (e) { plate = '48-291-702'; }
-      }
-      const data = DB[plate] || { ...DB['48-291-702'], make: 'רכב הדגמה', model: 'דגם כללי' };
-
-      document.getElementById('carImg').src = data.img;
-      document.getElementById('carTitle').textContent = `${data.make} ${data.model.split(' ')[0]}`;
-      document.getElementById('carSubtitle').textContent = `דגם ${data.model} • שנת ${data.year}`;
-      document.getElementById('carPlate').textContent = plate;
-      document.getElementById('specMake').textContent = data.make;
-      document.getElementById('specModel').textContent = data.model;
-      document.getElementById('specYear').textContent = data.year;
-      document.getElementById('specColor').textContent = data.color;
-      document.getElementById('specEngine').textContent = data.engine;
-      document.getElementById('specFuel').textContent = data.fuel;
-      document.getElementById('specDrive').textContent = data.drive;
-      document.getElementById('specOwnership').textContent = data.ownership;
-      document.getElementById('specRegDate').textContent = data.regDate;
-      document.getElementById('specValidUntil').textContent = data.validUntil;
-    })();
-  </script>
+(function(){
+  const A = window.AutoScan;
+  const $ = id => document.getElementById(id);
+  const dash = v => (v && String(v).trim()) ? v : '—';
+  const STY = {
+    valid:    ['bg-success-container text-on-success-container', 'check_circle', 'רישוי בתוקף', 'text-success'],
+    expiring: ['bg-warning-container text-on-warning-container', 'warning', 'הרישוי עומד לפוג', 'text-warning'],
+    expired:  ['bg-light-error-container text-light-on-error-container', 'error', 'הרישוי פג תוקף', 'text-light-error'],
+    unknown:  ['bg-light-surface-container text-light-on-surface-variant', 'help', 'תוקף לא ידוע', 'text-light-on-surface']
+  };
+  A.run((v, plate) => {
+    const s = STY[A.licenseStatus(v.tokef).key];
+    $('licenseBadge').className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full shadow-sm ' + s[0];
+    $('licenseBadge').innerHTML = '<span class="material-symbols-outlined text-[14px]" aria-hidden="true">' + s[1] + '</span><span class="font-label text-label-sm">' + s[2] + '</span>';
+    $('carTitle').textContent = (v.make + ' ' + v.model).trim() || 'רכב';
+    $('carSubtitle').textContent = [v.trim ? 'רמת גימור ' + v.trim : '', v.year ? 'שנת ' + v.year : ''].filter(Boolean).join(' • ') || '—';
+    $('carPlate').textContent = plate;
+    $('specMake').textContent = dash(v.make);
+    $('specModel').textContent = dash(v.model);
+    $('specYear').textContent = dash(v.year);
+    $('specColor').textContent = dash(v.color);
+    $('specEngine').textContent = dash(v.engine);
+    $('specFuel').textContent = dash(v.fuel);
+    $('specDrive').textContent = dash(v.trim);
+    $('specOwnership').textContent = dash(v.ownership);
+    $('specRegDate').textContent = A.fmtMonth(v.firstOnRoad);
+    $('specValidUntil').textContent = A.fmtDate(v.tokef);
+    $('specValidUntil').className = 'font-mono text-mono-sm text-right tabular-nums ' + s[3];
+    $('specLastTest').textContent = A.fmtDate(v.lastTest);
+    A.addHistory(v);
+  });
+})();
+</script>
 
 
 <script src="sw-register.js"></script>

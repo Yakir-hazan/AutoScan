@@ -173,6 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
+  <script src="autoscan.js"></script>
 </head>
 <body class="bg-light-background text-light-on-surface font-body antialiased">
   <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -183,9 +184,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">history</span>
         <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">היסטוריית סריקות</h1>
       </div>
-      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">הדגמה</span>
-      </span>
+      <span class="w-9"></span>
     </header>
 
     <!-- Main Content -->
@@ -209,11 +208,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </span>
         <div class="flex flex-col gap-gutter-xs">
           <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">אין רכבים בהיסטוריה</h2>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">סרקו רכב חדש או שחזרו את רשימת ההדגמה.</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">סרקו רכב חדש והוא יופיע כאן.</p>
         </div>
         <div class="flex gap-gutter-sm">
           <a href="scan.html" class="px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">סריקה חדשה</a>
-          <button id="restoreDemoBtn" type="button" class="px-gutter-lg py-gutter-sm rounded-md bg-light-surface border border-light-outline-variant text-light-primary font-label text-label-lg">שחזר הדגמה</button>
         </div>
       </div>
 
@@ -245,12 +243,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <script>
     (function() {
-      const DEFAULT_VEHICLES = [
-        { plate: '48-291-702', make: 'מאזדה', model: 'CX-5 Executive', year: 2022, color: 'כחול עמוק מטאלי', scanDate: '20.12.2026' },
-        { plate: '81-405-303', make: 'יונדאי', model: 'איוניק 5 Prestige', year: 2023, color: 'לבן פנינה', scanDate: '18.12.2026' },
-        { plate: '23-714-901', make: 'טויוטה', model: 'קורולה הייבריד', year: 2021, color: 'אפור כסוף', scanDate: '15.12.2026' },
-        { plate: '65-118-502', make: 'סקודה', model: 'אוקטביה Ambition', year: 2020, color: 'שחור מטאלי', scanDate: '11.12.2026' }
-      ];
+      const DEFAULT_VEHICLES = [];
 
       let items = [];
       try {
@@ -290,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex items-center justify-between gap-gutter-sm">
               <div class="flex flex-col gap-gutter-xs">
                 <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${v.make} ${v.model}</h2>
-                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">נסרק בתאריך ${v.scanDate || '20.12.2026'}</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">נסרק בתאריך ${v.scanDate || ''}</span>
               </div>
               <span dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-plate-yellow text-on-plate-yellow tabular-nums">${v.plate}</span>
             </div>
@@ -332,11 +325,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
 
       searchInput.addEventListener('input', render);
-      document.getElementById('restoreDemoBtn').addEventListener('click', () => {
-        items = [...DEFAULT_VEHICLES];
-        save();
-        render();
-      });
 
       render();
     })();

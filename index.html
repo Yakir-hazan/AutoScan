@@ -173,6 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
+  <script src="autoscan.js"></script>
 </head>
 <body class="bg-light-background text-light-on-surface font-body antialiased">
   <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-light-background relative shadow-sm" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -194,11 +195,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </div>
 
       <div class="flex items-center gap-gutter-sm">
-        <!-- COMPONENT: badge-demo -->
-        <span data-component-id="badge-demo" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container">
-          <span class="material-symbols-outlined text-[13px]" aria-hidden="true">science</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm">נתוני הדגמה</span>
-        </span>
+        
       </div>
     </header>
 
@@ -216,7 +213,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               מכירים את הרכב תוך שניות
             </h1>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-              צלמו לוחית רישוי וקבלו מיד מפרט מלא, תוקף טסט, היסטוריית קילומטראז׳ והתראות בטיחות — ללא הרשמה וללא פרטים אישיים.
+              צלמו או הזינו מספר רישוי וקבלו מיד את מפרט הרכב, תוקף הרישוי ותאריך הטסט האחרון — ללא הרשמה וללא פרטים אישיים.
             </p>
           </div>
 
@@ -248,9 +245,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
           <div class="bg-light-surface rounded-md border border-light-outline-variant/50 p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
             <span class="w-8 h-8 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center">
-              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
             </span>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">זיהוי אוטומטי</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">אישור המספר</span>
           </div>
           <div class="bg-light-surface rounded-md border border-light-outline-variant/50 p-gutter-md flex flex-col items-center text-center gap-gutter-xs">
             <span class="w-8 h-8 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
@@ -290,15 +287,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <!-- COMPONENT: input-field-text -->
         <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
           <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">מספר רישוי (7 או 8 ספרות)</span>
-          <input id="manualPlateInput" type="text" dir="ltr" inputmode="numeric" maxlength="10" placeholder="48-291-702" class="w-full px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-plate text-center tracking-widest focus:border-accent focus:ring-2 focus:ring-accent/20">
+          <input id="manualPlateInput" type="text" dir="ltr" inputmode="numeric" maxlength="10" placeholder="12-345-67" class="w-full px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-plate text-center tracking-widest focus:border-accent focus:ring-2 focus:ring-accent/20">
           <span id="manualError" hidden class="font-label text-label-sm text-light-error">נא להזין מספר רישוי תקין בן 7 או 8 ספרות</span>
         </label>
-
-        <div class="flex flex-wrap gap-gutter-xs">
-          <button type="button" data-demo-plate="48-291-702" class="demo-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm hover:bg-light-secondary-container">48-291-702</button>
-          <button type="button" data-demo-plate="81-405-303" class="demo-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm hover:bg-light-secondary-container">81-405-303</button>
-          <button type="button" data-demo-plate="23-714-901" class="demo-chip px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm hover:bg-light-secondary-container">23-714-901</button>
-        </div>
 
         <a id="submitManualBtn" href="confirm.html" class="w-full py-gutter-md px-gutter-xl rounded-md bg-light-primary text-light-on-primary font-label text-label-lg shadow-sm hover:bg-light-secondary text-center block">
           <span data-design-text-token="label-lg">המשך לאישור מספר</span>
@@ -331,101 +322,43 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    (function() {
-      const DEFAULT_VEHICLES = [
-        { plate: '48-291-702', make: 'מאזדה', model: 'CX-5 Executive', year: 2022, color: 'כחול עמוק מטאלי', scanDate: '20.12.2026', validUntil: '14.08.2027' },
-        { plate: '81-405-303', make: 'יונדאי', model: 'איוניק 5 Prestige', year: 2023, color: 'לבן פנינה', scanDate: '18.12.2026', validUntil: '03.11.2027' },
-        { plate: '23-714-901', make: 'טויוטה', model: 'קורולה הייבריד', year: 2021, color: 'אפור כסוף', scanDate: '15.12.2026', validUntil: '22.05.2027' }
-      ];
-
-      function getHistory() {
-        try {
-          const raw = localStorage.getItem('autoscan_history');
-          return raw ? JSON.parse(raw) : DEFAULT_VEHICLES;
-        } catch (e) {
-          return DEFAULT_VEHICLES;
-        }
-      }
-
-      function setActivePlate(plate) {
-        try {
-          localStorage.setItem('autoscan_active_plate', plate);
-        } catch (e) {}
-      }
-
-      const listEl = document.getElementById('recentVehiclesList');
-      const items = getHistory().slice(0, 3);
-      if (items.length === 0) {
-        listEl.innerHTML = '<div class="bg-light-surface rounded-lg border border-light-outline-variant/60 p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">אין סריקות שמורות עדיין. לחצו על "סריקת רכב" כדי להתחיל.</div>';
-      } else {
-        listEl.innerHTML = items.map(v => `
-          <a
-            href="vehicle.html?plate=${encodeURIComponent(v.plate)}"
-            data-plate="${v.plate}"
-            data-component-id="card-interactive"
-            data-component-type="card"
-            data-component-variant="interactive"
-            class="recent-card bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low"
-          >
-            <div class="flex flex-col gap-gutter-xs">
-              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${v.make} ${v.model}</span>
-              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">${v.year} • ${v.color}</span>
-            </div>
-            <div class="flex items-center gap-gutter-sm">
-              <span dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-plate-yellow text-on-plate-yellow tabular-nums">${v.plate}</span>
-              <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_left</span>
-            </div>
-          </a>
-        `).join('');
-
-        document.querySelectorAll('.recent-card').forEach(el => {
-          el.addEventListener('click', () => setActivePlate(el.dataset.plate));
-        });
-      }
-
-      const modal = document.getElementById('manualModal');
-      const openBtn = document.getElementById('openManualEntryBtn');
-      const closeBtn = document.getElementById('closeManualModalBtn');
-      const input = document.getElementById('manualPlateInput');
-      const err = document.getElementById('manualError');
-      const submitBtn = document.getElementById('submitManualBtn');
-
-      function updateManualHref() {
-        const digits = input.value.replace(/\D/g, '');
-        if (digits.length >= 7 && digits.length <= 8) {
-          const formatted = digits.length === 8
-            ? `${digits.slice(0,3)}-${digits.slice(3,5)}-${digits.slice(5)}`
-            : `${digits.slice(0,2)}-${digits.slice(2,5)}-${digits.slice(5)}`;
-          submitBtn.href = `confirm.html?plate=${encodeURIComponent(formatted)}`;
-          return formatted;
-        }
-        return null;
-      }
-
-      openBtn.addEventListener('click', () => { modal.hidden = false; input.focus(); });
-      closeBtn.addEventListener('click', () => { modal.hidden = true; });
-      modal.addEventListener('click', (e) => { if (e.target === modal) modal.hidden = true; });
-      input.addEventListener('input', () => { err.hidden = true; updateManualHref(); });
-
-      document.querySelectorAll('.demo-chip').forEach(chip => {
-        chip.addEventListener('click', () => {
-          input.value = chip.dataset.demoPlate;
-          err.hidden = true;
-          updateManualHref();
-        });
-      });
-
-      submitBtn.addEventListener('click', (e) => {
-        const formatted = updateManualHref();
-        if (!formatted) {
-          e.preventDefault();
-          err.hidden = false;
-          return;
-        }
-        setActivePlate(formatted);
-      });
-    })();
-  </script>
+(function(){
+  const A = window.AutoScan;
+  const listEl = document.getElementById('recentVehiclesList');
+  const items = A.getHistory().slice(0, 3);
+  if (!items.length) {
+    listEl.innerHTML = '<div class="bg-light-surface rounded-lg border border-light-outline-variant/60 p-gutter-lg text-center font-body text-body-md text-light-on-surface-variant">אין סריקות שמורות עדיין. לחצו על "סריקת רכב" או הזינו מספר ידנית.</div>';
+  } else {
+    listEl.innerHTML = items.map(v => `
+      <a href="vehicle.html?plate=${encodeURIComponent(v.plate)}" class="recent-card bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-md flex items-center justify-between gap-gutter-md transition-colors duration-state-change hover:bg-light-surface-container-low">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-light-on-surface">${A.esc(v.make)} ${A.esc(v.model)}</span>
+          <span class="font-label text-label-sm text-light-on-surface-variant">${A.esc(v.year)}${v.color ? ' • ' + A.esc(v.color) : ''}</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span dir="ltr" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-plate-yellow text-on-plate-yellow tabular-nums">${A.esc(v.plate)}</span>
+          <span class="material-symbols-outlined text-light-on-surface-variant text-[20px]" aria-hidden="true">chevron_left</span>
+        </div>
+      </a>`).join('');
+  }
+  const modal = document.getElementById('manualModal');
+  const input = document.getElementById('manualPlateInput');
+  const err = document.getElementById('manualError');
+  const submit = document.getElementById('submitManualBtn');
+  document.getElementById('openManualEntryBtn').addEventListener('click', () => { modal.hidden = false; input.focus(); });
+  document.getElementById('closeManualModalBtn').addEventListener('click', () => { modal.hidden = true; });
+  modal.addEventListener('click', e => { if (e.target === modal) modal.hidden = true; });
+  input.addEventListener('input', () => { err.hidden = true; });
+  function go(e) {
+    if (!A.isValidPlate(input.value)) { if (e) e.preventDefault(); err.hidden = false; return; }
+    const p = A.formatPlate(input.value);
+    A.setActive(p);
+    submit.href = 'confirm.html?plate=' + encodeURIComponent(p);
+  }
+  submit.addEventListener('click', go);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(null); if (A.isValidPlate(input.value)) location.href = submit.href; else err.hidden = false; } });
+})();
+</script>
 
 
 <script src="sw-register.js"></script>

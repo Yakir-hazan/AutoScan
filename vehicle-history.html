@@ -173,6 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
+  <script src="autoscan.js"></script>
 </head>
 <body class="bg-light-background text-light-on-surface font-body antialiased">
   <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -183,9 +184,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
       </a>
       <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">היסטוריית הרכב</h1>
-      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">הדגמה</span>
-      </span>
+      <span class="w-9"></span>
     </header>
 
     <!-- Sub-Navigation Tabs (Screens 4 / 5 / 6) -->
@@ -205,31 +204,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <!-- Main Content -->
     <main class="flex-1 px-page-margin pt-gutter-lg pb-24 flex flex-col gap-gutter-lg">
+<section id="pageState" hidden class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-xl flex flex-col items-center text-center gap-gutter-md"></section>
+<div id="pageContent" hidden class="flex flex-col gap-gutter-lg">
+
 
       <!-- Active Vehicle Mini Banner -->
       <div class="bg-light-surface rounded-md border border-light-outline-variant/60 px-gutter-lg py-gutter-md flex items-center justify-between">
         <span id="histCarName" data-design-text-token="title-md" class="font-title text-title-md text-light-primary">מאזדה CX-5 Executive</span>
-        <span id="histPlate" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-plate-yellow text-on-plate-yellow tabular-nums">48-291-702</span>
+        <span id="histPlate" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm px-gutter-sm py-gutter-xs rounded-sm bg-plate-yellow text-on-plate-yellow tabular-nums">—</span>
       </div>
 
       <!-- Summary Metric Cards -->
       <section class="grid grid-cols-2 gap-gutter-sm">
         <div class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-md flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">בעלויות קודמות</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">גיל הרכב</span>
           <span id="histOwnersCount" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">02</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">ללא פרטים מזהים</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">מאז העלייה לכביש</span>
         </div>
         <div class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-md flex flex-col gap-gutter-xs">
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">קילומטראז׳ אחרון</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">עד תום תוקף הרישוי</span>
           <span id="histMileage" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-secondary tabular-nums">64,200 ק״מ</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">בטסט האחרון</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">לפי מאגר משרד התחבורה</span>
         </div>
       </section>
 
       <!-- Graphical Timeline -->
       <section class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">ציר זמן — טסטים ושינויים</h2>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">ציר זמן — רישוי וטסטים</h2>
           <span class="material-symbols-outlined text-light-secondary text-[20px]" aria-hidden="true">timeline</span>
         </div>
 
@@ -241,15 +243,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Attribute Changes Summary -->
       <section class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm">
-          <span class="material-symbols-outlined text-light-secondary text-[20px]" aria-hidden="true">tune</span>
-          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">שינויים במאפייני הרכב</h2>
+          <span class="material-symbols-outlined text-light-secondary text-[20px]" aria-hidden="true">info</span>
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">מה לא כלול במאגר</h2>
         </div>
         <p id="attrChangesText" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-          לא נרשמו שינויי צבע, מנוע או מבנה במאגר ההדגמה.
+          קילומטראז׳, מספר בעלים קודמים ושינויים במאפייני הרכב אינם מתפרסמים במאגר הפתוח של משרד התחבורה, ולכן אינם מוצגים כאן.
         </p>
       </section>
 
-    </main>
+    </div>
+</main>
 
     <!-- Bottom Navigation -->
     <nav aria-label="ניווט ראשי" class="fixed bottom-0 inset-x-0 max-w-[390px] mx-auto bg-light-surface border-t border-light-outline-variant/60 px-gutter-md py-gutter-sm z-40">
@@ -276,50 +279,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    (function() {
-      let plate = '48-291-702';
-      try { plate = localStorage.getItem('autoscan_active_plate') || '48-291-702'; } catch (e) {}
-
-      const HIST_DB = {
-        '48-291-702': {
-          name: 'מאזדה CX-5 Executive', owners: '02', mileage: '64,200 ק״מ',
-          attr: 'לא נרשמו שינויי צבע, מנוע או מבנה במאגר ההדגמה.',
-          events: [
-            { date: '10.08.2026', title: 'בדיקת רישוי שנתית (טסט)', desc: 'קילומטראז׳ מדווח: 64,200 ק״מ • עבר בהצלחה', icon: 'verified', badge: 'bg-success-container text-on-success-container' },
-            { date: '19.03.2025', title: 'שינוי בעלות (ללא פרטים מזהים)', desc: 'מעבר מבעלות פרטית לבעלות פרטית', icon: 'swap_horiz', badge: 'bg-light-secondary-container text-light-on-secondary-container' },
-            { date: '12.08.2024', title: 'בדיקת רישוי שנתית (טסט)', desc: 'קילומטראז׳ מדווח: 38,500 ק״מ • עבר בהצלחה', icon: 'verified', badge: 'bg-success-container text-on-success-container' },
-            { date: '14.08.2022', title: 'רישום ראשון ועלייה לכביש', desc: 'בעלות פרטית ראשונה • 0 ק״מ', icon: 'directions_car', badge: 'bg-light-primary-container text-light-on-primary-container' }
-          ]
-        },
-        '81-405-303': {
-          name: 'יונדאי איוניק 5 Prestige', owners: '01', mileage: '29,400 ק״מ',
-          attr: 'עדכון מידת צמיגים מאושרת במאגר (19 אינץ׳).',
-          events: [
-            { date: '01.11.2026', title: 'בדיקת רישוי שנתית (טסט)', desc: 'קילומטראז׳ מדווח: 29,400 ק״מ • עבר בהצלחה', icon: 'verified', badge: 'bg-success-container text-on-success-container' },
-            { date: '03.11.2023', title: 'רישום ראשון ועלייה לכביש', desc: 'בעלות פרטית ראשונה • רכב חשמלי', icon: 'directions_car', badge: 'bg-light-primary-container text-light-on-primary-container' }
-          ]
-        }
-      };
-
-      const item = HIST_DB[plate] || HIST_DB['48-291-702'];
-      document.getElementById('histCarName').textContent = item.name;
-      document.getElementById('histPlate').textContent = plate;
-      document.getElementById('histOwnersCount').textContent = item.owners;
-      document.getElementById('histMileage').textContent = item.mileage;
-      document.getElementById('attrChangesText').textContent = item.attr;
-
-      document.getElementById('timelineList').innerHTML = item.events.map(ev => `
-        <li class="relative flex flex-col gap-gutter-xs">
-          <span class="absolute -right-[25px] top-0.5 w-4 h-4 rounded-full bg-accent border-2 border-light-surface"></span>
-          <div class="flex items-center justify-between gap-gutter-sm">
-            <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">${ev.title}</span>
-            <span dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${ev.date}</span>
-          </div>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">${ev.desc}</p>
-        </li>
-      `).join('');
-    })();
-  </script>
+(function(){
+  const A = window.AutoScan;
+  const $ = id => document.getElementById(id);
+  A.run((v, plate) => {
+    $('histCarName').textContent = (v.make + ' ' + v.model).trim() || 'רכב';
+    $('histPlate').textContent = plate;
+    const age = v.year ? new Date().getFullYear() - Number(v.year) : null;
+    $('histOwnersCount').textContent = age === null ? '—' : (age < 1 ? 'פחות משנה' : age + ' שנים');
+    const d = A.daysLeft(v.tokef);
+    $('histMileage').textContent = d === null ? '—' : (d >= 0 ? d + ' ימים' : 'פג לפני ' + (-d) + ' ימים');
+    const ev = [];
+    if (v.tokef) ev.push({ date: v.tokef, title: d >= 0 ? 'תום תוקף הרישוי' : 'הרישוי פג תוקף', desc: d >= 0 ? 'עד תאריך זה יש לחדש את רישיון הרכב (טסט).' : 'יש לחדש את רישיון הרכב במכון רישוי.' });
+    if (v.lastTest) ev.push({ date: v.lastTest, title: 'בדיקת רישוי שנתית אחרונה (טסט)', desc: 'מועד הטסט האחרון שנרשם במאגר.' });
+    if (v.firstOnRoad) ev.push({ date: v.firstOnRoad, title: 'עלייה ראשונה לכביש', desc: v.ownership ? 'סוג בעלות נוכחי: ' + v.ownership : 'רישום הרכב במאגר.', month: true });
+    ev.sort((a, b) => b.date - a.date);
+    $('timelineList').innerHTML = ev.length ? ev.map(e => `
+      <li class="relative flex flex-col gap-gutter-xs">
+        <span class="absolute -right-[25px] top-0.5 w-4 h-4 rounded-full bg-accent border-2 border-light-surface"></span>
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-light-on-surface">${A.esc(e.title)}</span>
+          <span dir="ltr" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">${e.month ? A.fmtMonth(e.date) : A.fmtDate(e.date)}</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant">${A.esc(e.desc)}</p>
+      </li>`).join('') : '<li class="font-body text-body-md text-light-on-surface-variant">אין אירועים זמינים במאגר לרכב זה.</li>';
+  });
+})();
+</script>
 
 
 <script src="sw-register.js"></script>

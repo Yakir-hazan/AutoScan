@@ -178,12 +178,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     .scan-line { animation: scanSweep 1.8s ease-in-out infinite; }
   </style>
+  <script src="autoscan.js"></script>
 </head>
 <body class="bg-dark-background text-dark-on-surface font-body antialiased">
   <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-dark-background relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
 
     <!-- Camera Preview Background -->
-    <img src="images/scan-bg.jpg" alt="תצוגת מצלמה מדומה של רכב" class="absolute inset-0 w-full h-full object-cover opacity-80">
+    <img src="images/scan-bg.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-80">
+    <video id="camVideo" hidden autoplay playsinline muted class="absolute inset-0 w-full h-full object-cover"></video>
     <div class="absolute inset-0 bg-gradient-to-b from-dark-background/80 via-dark-background/20 to-dark-background/90"></div>
 
     <!-- Top Contextual Bar -->
@@ -192,10 +194,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
       </a>
 
-      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface/85 border border-dark-tertiary/40 text-dark-tertiary">
-        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">science</span>
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">מצב הדגמה אינטראקטיבי</span>
-      </span>
+      
 
       <button id="flashToggleBtn" type="button" aria-label="פלאש" class="w-10 h-10 rounded-full bg-dark-surface/80 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface">
         <span id="flashIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">flash_off</span>
@@ -206,7 +205,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <main class="relative z-10 flex-1 px-page-margin flex flex-col items-center justify-center gap-gutter-lg">
       <div class="px-gutter-lg py-gutter-sm rounded-full bg-dark-surface/85 border border-dark-outline-variant/50 text-center">
         <p id="scanInstruction" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">
-          כוונו את המצלמה ללוחית הרישוי
+          צלמו את הלוחית, ואשרו את המספר בשלב הבא
         </p>
       </div>
 
@@ -220,23 +219,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Animated Laser Line -->
         <div id="scanLaser" class="scan-line absolute top-2 inset-x-3 h-0.5 bg-dark-tertiary shadow-sm"></div>
-
-        <!-- Detected Plate Preview -->
-        <div id="detectedPlateBox" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-plate-yellow text-on-plate-yellow shadow-md">
-          <span class="px-1.5 py-0.5 rounded-sm bg-plate-blue text-on-plate-blue font-mono text-label-sm">IL</span>
-          <span id="livePlateText" dir="ltr" data-design-text-token="mono-plate" class="font-mono text-mono-plate tabular-nums">48-291-702</span>
-        </div>
-      </div>
-
-      <!-- Quick Demo Switcher -->
-      <div class="flex flex-col items-center gap-gutter-xs">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface px-gutter-md py-gutter-xs rounded-full bg-dark-surface/90">בחרו רכב להדמיית זיהוי:</span>
-        <div class="flex items-center gap-gutter-xs">
-          <button type="button" data-plate="48-291-702" class="sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-tertiary text-dark-on-tertiary font-mono text-mono-sm">48-291-702</button>
-          <button type="button" data-plate="81-405-303" class="sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface/80 text-dark-on-surface font-mono text-mono-sm border border-dark-outline-variant/50">81-405-303</button>
-          <button type="button" data-plate="23-714-901" class="sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface/80 text-dark-on-surface font-mono text-mono-sm border border-dark-outline-variant/50">23-714-901</button>
-        </div>
-      </div>
+</div>
     </main>
 
     <!-- Bottom Camera Controls -->
@@ -253,7 +236,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <!-- Shutter Capture Link -->
         <div class="flex flex-col items-center gap-gutter-xs">
-          <a id="captureBtn" href="confirm.html?plate=48-291-702" aria-label="צילום וזיהוי לוחית" class="w-16 h-16 rounded-full bg-dark-tertiary border-4 border-dark-on-surface flex items-center justify-center shadow-md active:scale-95 transition-transform duration-state-change">
+          <a id="captureBtn" href="confirm.html" aria-label="צילום לוחית" class="w-16 h-16 rounded-full bg-dark-tertiary border-4 border-dark-on-surface flex items-center justify-center shadow-md active:scale-95 transition-transform duration-state-change">
             <span class="material-symbols-outlined text-[28px] text-dark-on-tertiary" aria-hidden="true">photo_camera</span>
           </a>
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">צילום</span>
@@ -272,43 +255,51 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    (function() {
-      let selectedPlate = '48-291-702';
-      const livePlateText = document.getElementById('livePlateText');
-      const instruction = document.getElementById('scanInstruction');
-      const flashBtn = document.getElementById('flashToggleBtn');
-      const flashIcon = document.getElementById('flashIcon');
-      const captureBtn = document.getElementById('captureBtn');
-      let flashOn = false;
+(function(){
+  const A = window.AutoScan;
+  const video = document.getElementById('camVideo');
+  const instruction = document.getElementById('scanInstruction');
+  const flashBtn = document.getElementById('flashToggleBtn');
+  const flashIcon = document.getElementById('flashIcon');
+  const captureBtn = document.getElementById('captureBtn');
+  const gallery = document.getElementById('galleryInput');
+  let stream = null, track = null, flashOn = false;
 
-      flashBtn.addEventListener('click', () => {
-        flashOn = !flashOn;
-        flashIcon.textContent = flashOn ? 'flash_on' : 'flash_off';
-      });
-
-      document.querySelectorAll('.sim-plate-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          selectedPlate = btn.dataset.plate;
-          livePlateText.textContent = selectedPlate;
-          captureBtn.href = `confirm.html?plate=${encodeURIComponent(selectedPlate)}`;
-          document.querySelectorAll('.sim-plate-btn').forEach(b => {
-            b.className = b === btn
-              ? 'sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-tertiary text-dark-on-tertiary font-mono text-mono-sm'
-              : 'sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface/80 text-dark-on-surface font-mono text-mono-sm border border-dark-outline-variant/50';
-          });
-        });
-      });
-
-      captureBtn.addEventListener('click', () => {
-        try { localStorage.setItem('autoscan_active_plate', selectedPlate); } catch (e) {}
-      });
-
-      document.getElementById('galleryInput').addEventListener('change', () => {
-        instruction.textContent = 'תמונה נטענה! לחצו על כפתור הצילום להמשך';
-        try { localStorage.setItem('autoscan_active_plate', selectedPlate); } catch (e) {}
-      });
-    })();
-  </script>
+  async function start() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { instruction.textContent = 'המצלמה לא זמינה — העלו תמונה או הזינו מספר ידנית'; return; }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+      track = stream.getVideoTracks()[0];
+      video.srcObject = stream; video.hidden = false;
+    } catch (e) { instruction.textContent = 'אין גישה למצלמה — העלו תמונה או הזינו מספר ידנית'; }
+  }
+  flashBtn.addEventListener('click', async () => {
+    try {
+      flashOn = !flashOn;
+      await track.applyConstraints({ advanced: [{ torch: flashOn }] });
+      flashIcon.textContent = flashOn ? 'flash_on' : 'flash_off';
+    } catch (e) { flashOn = false; instruction.textContent = 'הפלאש אינו נתמך במכשיר זה'; }
+  });
+  function shrink(src, w, h, max) {
+    const s = Math.min(1, max / Math.max(w, h));
+    const c = document.createElement('canvas'); c.width = Math.round(w * s); c.height = Math.round(h * s);
+    c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.7);
+  }
+  captureBtn.addEventListener('click', () => {
+    A.clearPhoto();
+    if (video.videoWidth) A.savePhoto(shrink(video, video.videoWidth, video.videoHeight, 900));
+  });
+  gallery.addEventListener('change', () => {
+    const f = gallery.files && gallery.files[0]; if (!f) return;
+    const img = new Image(); const url = URL.createObjectURL(f);
+    img.onload = () => { A.clearPhoto(); A.savePhoto(shrink(img, img.naturalWidth, img.naturalHeight, 900)); URL.revokeObjectURL(url); location.href = 'confirm.html'; };
+    img.src = url;
+  });
+  window.addEventListener('pagehide', () => { if (stream) stream.getTracks().forEach(t => t.stop()); });
+  start();
+})();
+</script>
 
 
 <script src="sw-register.js"></script>

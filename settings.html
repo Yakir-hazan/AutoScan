@@ -173,6 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
+  <script src="autoscan.js"></script>
 </head>
 <body class="bg-light-background text-light-on-surface font-body antialiased">
   <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -213,7 +214,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">מקורות המידע</h2>
         </div>
         <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
-          ממשק המערכת בנוי לחיבור עתידי למאגרי המידע הפתוחים והלא-אישיים של משרד התחבורה (data.gov.il). באב-טיפוס זה מוצגים נתוני הדגמה ישראליים בלבד.
+          הנתונים מגיעים ממאגר כלי הרכב הפתוח של משרד התחבורה (data.gov.il): רכבים פרטיים משנת 1996 ורכבים מסחריים עד 3.5 טון משנת 1998. לצורך החיפוש מספר הרישוי נשלח למאגר זה. פרטי בעלים, קילומטראז׳ וקריאות שירות אינם כלולים.
         </p>
       </section>
 
@@ -230,20 +231,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </p>
       </section>
 
-      <!-- About & Demo Reset -->
+      <!-- About & Reset -->
       <section class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
           <div class="flex flex-col gap-gutter-xs">
             <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">אודות AutoScan</h2>
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">אב טיפוס אינטראקטיבי • גרסה 1.0.0</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">גרסה 1.1.0</span>
           </div>
           <span class="material-symbols-outlined text-light-secondary text-[24px]" aria-hidden="true">qr_code_scanner</span>
         </div>
 
         <button id="resetDemoBtn" type="button" class="w-full py-gutter-sm px-gutter-md rounded-md bg-light-surface-container text-light-primary font-label text-label-lg hover:bg-light-secondary-container transition-colors duration-state-change">
-          <span data-design-text-token="label-lg">איפוס נתוני הדגמה מקומיים</span>
+          <span data-design-text-token="label-lg">מחיקת היסטוריית הסריקות</span>
         </button>
-        <p id="resetConfirm" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-success text-center">נתוני ההדגמה אופסו בהצלחה.</p>
+        <p id="resetConfirm" hidden data-design-text-token="label-sm" class="font-label text-label-sm text-success text-center">ההיסטוריה נמחקה מהמכשיר.</p>
       </section>
 
     </main>
@@ -275,10 +276,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function() {
       document.getElementById('resetDemoBtn').addEventListener('click', () => {
-        try {
-          localStorage.removeItem('autoscan_history');
-          localStorage.removeItem('autoscan_active_plate');
-        } catch (e) {}
+        window.AutoScan.clearAll();
         document.getElementById('resetConfirm').hidden = false;
       });
     })();

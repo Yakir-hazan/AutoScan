@@ -173,6 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
     [hidden] { display: none !important; }
   </style>
+  <script src="autoscan.js"></script>
 </head>
 <body class="bg-light-background text-light-on-surface font-body antialiased">
   <div class="w-full max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-light-background overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
@@ -183,9 +184,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
       </a>
       <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">אישור מספר הרכב</h1>
-      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container">
-        <span data-design-text-token="label-sm" class="font-label text-label-sm">הדגמה</span>
-      </span>
+      <span class="w-9"></span>
     </header>
 
     <!-- Main Content -->
@@ -198,9 +197,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-[26px]" aria-hidden="true">verified</span>
           </span>
           <div class="flex flex-col gap-gutter-xs">
-            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">מספר הרישוי זוהה</h2>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">אישור מספר רישוי</h2>
             <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
-              בדקו שהמספר תואם ללוחית הרכב. ניתן לערוך את הספרות ידנית לפני הבדיקה.
+              הקלידו את המספר כפי שהוא מופיע על לוחית הרכב (7 או 8 ספרות).
             </p>
           </div>
 
@@ -210,34 +209,26 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <span class="font-label text-label-sm">IL</span>
               <span class="font-label text-label-sm">ישראל</span>
             </div>
-            <span id="plateDisplay" dir="ltr" data-design-text-token="headline-md" class="font-mono text-headline-md text-on-plate-yellow tabular-nums">48-291-702</span>
+            <span id="plateDisplay" dir="ltr" data-design-text-token="headline-md" class="font-mono text-headline-md text-on-plate-yellow tabular-nums">---</span>
             <span class="w-4 shrink-0"></span>
           </div>
         </div>
+
+        <div id="photoWrap" hidden class="rounded-lg overflow-hidden border border-light-outline-variant/60 shadow-sm"><img id="photoPreview" alt="תמונת הלוחית שצולמה" class="w-full max-h-52 object-cover"></div>
 
         <!-- Editable Plate Input -->
         <section class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
           <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
             <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">עריכת מספר רישוי</span>
-            <input id="plateEditInput" type="text" dir="ltr" inputmode="numeric" maxlength="10" value="48-291-702" class="w-full px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-plate text-center tracking-widest focus:border-accent focus:ring-2 focus:ring-accent/20">
+            <input id="plateEditInput" type="text" dir="ltr" inputmode="numeric" maxlength="10" value="" placeholder="12-345-67" autofocus class="w-full px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-plate text-center tracking-widest focus:border-accent focus:ring-2 focus:ring-accent/20">
             <span id="plateEditHint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">תומך בלוחיות 7 או 8 ספרות</span>
           </label>
-
-          <div class="flex flex-col gap-gutter-xs">
-            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">רכבי הדגמה מהירים:</span>
-            <div class="flex flex-wrap gap-gutter-xs">
-              <button type="button" data-plate="48-291-702" class="quick-plate px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm">48-291-702</button>
-              <button type="button" data-plate="81-405-303" class="quick-plate px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm">81-405-303</button>
-              <button type="button" data-plate="23-714-901" class="quick-plate px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm">23-714-901</button>
-              <button type="button" data-plate="65-118-502" class="quick-plate px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm">65-118-502</button>
-            </div>
-          </div>
         </section>
       </div>
 
       <!-- Actions -->
       <div class="flex flex-col gap-gutter-sm">
-        <a id="confirmCheckBtn" href="vehicle.html?plate=48-291-702" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change hover:bg-light-secondary">
+        <a id="confirmCheckBtn" href="vehicle.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change hover:bg-light-secondary">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
           <span data-design-text-token="label-lg" class="font-label text-label-lg">בדיקת פרטי הרכב</span>
         </a>
@@ -253,81 +244,34 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    (function() {
-      const params = new URLSearchParams(window.location.search);
-      let initial = params.get('plate');
-      if (!initial) {
-        try { initial = localStorage.getItem('autoscan_active_plate') || '48-291-702'; } catch (e) { initial = '48-291-702'; }
-      }
-      const input = document.getElementById('plateEditInput');
-      const display = document.getElementById('plateDisplay');
-      const hint = document.getElementById('plateEditHint');
-      const confirmBtn = document.getElementById('confirmCheckBtn');
-
-      function formatPlate(val) {
-        const d = val.replace(/\D/g, '').slice(0, 8);
-        if (d.length === 8) return `${d.slice(0,3)}-${d.slice(3,5)}-${d.slice(5)}`;
-        if (d.length === 7) return `${d.slice(0,2)}-${d.slice(2,5)}-${d.slice(5)}`;
-        return val;
-      }
-
-      function syncHref(val) {
-        const digits = val.replace(/\D/g, '');
-        if (digits.length >= 7 && digits.length <= 8) {
-          const finalPlate = formatPlate(digits);
-          confirmBtn.href = `vehicle.html?plate=${encodeURIComponent(finalPlate)}`;
-          return finalPlate;
-        }
-        return null;
-      }
-
-      input.value = initial;
-      display.textContent = initial;
-      syncHref(initial);
-
-      input.addEventListener('input', () => {
-        const formatted = formatPlate(input.value);
-        display.textContent = formatted || '---';
-        hint.className = 'font-label text-label-sm text-light-on-surface-variant';
-        hint.textContent = 'תומך בלוחיות 7 או 8 ספרות';
-        syncHref(input.value);
-      });
-
-      document.querySelectorAll('.quick-plate').forEach(btn => {
-        btn.addEventListener('click', () => {
-          input.value = btn.dataset.plate;
-          display.textContent = btn.dataset.plate;
-          syncHref(btn.dataset.plate);
-        });
-      });
-
-      confirmBtn.addEventListener('click', (e) => {
-        const finalPlate = syncHref(input.value);
-        if (!finalPlate) {
-          e.preventDefault();
-          hint.className = 'font-label text-label-sm text-light-error';
-          hint.textContent = 'נא להזין 7 או 8 ספרות תקינות';
-          return;
-        }
-        try {
-          localStorage.setItem('autoscan_active_plate', finalPlate);
-          const catalog = {
-            '48-291-702': { plate: '48-291-702', make: 'מאזדה', model: 'CX-5 Executive', year: 2022, color: 'כחול עמוק מטאלי' },
-            '81-405-303': { plate: '81-405-303', make: 'יונדאי', model: 'איוניק 5 Prestige', year: 2023, color: 'לבן פנינה' },
-            '23-714-901': { plate: '23-714-901', make: 'טויוטה', model: 'קורולה הייבריד', year: 2021, color: 'אפור כסוף' },
-            '65-118-502': { plate: '65-118-502', make: 'סקודה', model: 'אוקטביה Ambition', year: 2020, color: 'שחור מטאלי' }
-          };
-          const entry = catalog[finalPlate] || { plate: finalPlate, make: 'רכב הדגמה', model: 'דגם כללי', year: 2022, color: 'כסוף' };
-          entry.scanDate = '20.12.2026';
-          const raw = localStorage.getItem('autoscan_history');
-          const list = raw ? JSON.parse(raw) : Object.values(catalog).slice(0, 3).map(v => ({...v, scanDate: '19.12.2026'}));
-          const filtered = list.filter(item => item.plate !== finalPlate);
-          filtered.unshift(entry);
-          localStorage.setItem('autoscan_history', JSON.stringify(filtered));
-        } catch (err) {}
-      });
-    })();
-  </script>
+(function(){
+  const A = window.AutoScan;
+  const params = new URLSearchParams(location.search);
+  const input = document.getElementById('plateEditInput');
+  const display = document.getElementById('plateDisplay');
+  const hint = document.getElementById('plateEditHint');
+  const btn = document.getElementById('confirmCheckBtn');
+  const photo = A.getPhoto();
+  if (photo) { document.getElementById('photoPreview').src = photo; document.getElementById('photoWrap').hidden = false; }
+  const initial = params.get('plate') || '';
+  if (initial) { input.value = A.formatPlate(initial); display.textContent = input.value || '---'; }
+  input.addEventListener('input', () => {
+    const f = A.formatPlate(input.value);
+    display.textContent = f || '---';
+    hint.className = 'font-label text-label-sm text-light-on-surface-variant';
+    hint.textContent = 'תומך בלוחיות 7 או 8 ספרות';
+  });
+  function go() {
+    if (!A.isValidPlate(input.value)) { hint.className = 'font-label text-label-sm text-light-error'; hint.textContent = 'נא להזין 7 או 8 ספרות תקינות'; return false; }
+    const p = A.formatPlate(input.value);
+    A.setActive(p); A.clearPhoto();
+    location.href = 'vehicle.html?plate=' + encodeURIComponent(p);
+    return true;
+  }
+  btn.addEventListener('click', e => { e.preventDefault(); go(); });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+})();
+</script>
 
 
 <script src="sw-register.js"></script>
