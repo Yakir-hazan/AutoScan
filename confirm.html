@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AutoScan">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>AutoScan — אישור מספר הרכב</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#009EBE',
+        'on-accent': '#2A2A2A',
+        'accent-container': '#DBF5FF',
+        'on-accent-container': '#004E5F',
+        'plate-yellow': '#F5C518',
+        'on-plate-yellow': '#1B1B1E',
+        'plate-blue': '#0038A8',
+        'on-plate-blue': '#FFFFFF',
+        'success': '#0F7B4D',
+        'on-success': '#FFFFFF',
+        'success-container': '#D9F5E8',
+        'on-success-container': '#074228',
+        'warning': '#A15C00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#5C3300',
+        'light-primary': '#0B2545',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001C3B',
+        'light-secondary': '#0061A2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E4FF',
+        'light-on-secondary-container': '#003257',
+        'light-tertiary': '#00677D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B3EBFF',
+        'light-on-tertiary-container': '#001F27',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E3E7EE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container': '#EBF0F5',
+        'light-surface-container-high': '#E0E6EE',
+        'light-surface-container-highest': '#D5DCE6',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#1B1B1E',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B1C7F0',
+        'light-shadow': '#0B2545',
+        'light-scrim': '#001026',
+        'dark-primary': '#B1C7F0',
+        'dark-on-primary': '#193151',
+        'dark-primary-container': '#0B2545',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#9DCAFF',
+        'dark-on-secondary': '#003257',
+        'dark-secondary-container': '#00497C',
+        'dark-on-secondary-container': '#D1E4FF',
+        'dark-tertiary': '#4CD6FB',
+        'dark-on-tertiary': '#003642',
+        'dark-tertiary-container': '#004E5F',
+        'dark-on-tertiary-container': '#B3EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1320',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#101A2B',
+        'dark-surface-dim': '#0B1320',
+        'dark-surface-bright': '#26334A',
+        'dark-surface-container-lowest': '#080E18',
+        'dark-surface-container-low': '#142033',
+        'dark-surface-container': '#1A2940',
+        'dark-surface-container-high': '#22334D',
+        'dark-surface-container-highest': '#2C3E5B',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#1B1B1E',
+        'dark-inverse-primary': '#0B2545',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Heebo"', 'sans-serif'],
+        'headline': ['"Heebo"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-plate': ['24px', { lineHeight: '28px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'scan-sweep': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'scan-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'scan-sweep': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="w-full max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-light-background overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Contextual Bar -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between bg-light-surface border-b border-light-outline-variant/40">
+      <a href="scan.html" aria-label="חזרה לצילום" class="w-10 h-10 rounded-full bg-light-surface-container flex items-center justify-center text-light-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+      <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-primary">אישור מספר הרכב</h1>
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent-container text-on-accent-container">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">הדגמה</span>
+      </span>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-xl flex flex-col justify-between gap-gutter-xl">
+
+      <div class="flex flex-col gap-gutter-xl">
+        <!-- Detection Confirmation Banner -->
+        <div class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col items-center text-center gap-gutter-md">
+          <span class="w-12 h-12 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">verified</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">מספר הרישוי זוהה</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              בדקו שהמספר תואם ללוחית הרכב. ניתן לערוך את הספרות ידנית לפני הבדיקה.
+            </p>
+          </div>
+
+          <!-- Israeli License Plate Display -->
+          <div class="w-full py-gutter-md px-gutter-md rounded-md bg-plate-yellow border-2 border-light-primary flex items-center justify-between gap-gutter-sm shadow-sm">
+            <div class="px-gutter-sm py-gutter-xs rounded-sm bg-light-primary text-light-on-primary flex flex-col items-center leading-none shrink-0">
+              <span class="font-label text-label-sm">IL</span>
+              <span class="font-label text-label-sm">ישראל</span>
+            </div>
+            <span id="plateDisplay" dir="ltr" data-design-text-token="headline-md" class="font-mono text-headline-md text-on-plate-yellow tabular-nums">48-291-702</span>
+            <span class="w-4 shrink-0"></span>
+          </div>
+        </div>
+
+        <!-- Editable Plate Input -->
+        <section class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">עריכת מספר רישוי</span>
+            <input id="plateEditInput" type="text" dir="ltr" inputmode="numeric" maxlength="10" value="48-291-702" class="w-full px-gutter-lg py-gutter-md rounded-md bg-light-surface-container-low border border-light-outline-variant text-light-on-surface font-mono text-mono-plate text-center tracking-widest focus:border-accent focus:ring-2 focus:ring-accent/20">
+            <span id="plateEditHint" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">תומך בלוחיות 7 או 8 ספרות</span>
+          </label>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">רכבי הדגמה מהירים:</span>
+            <div class="flex flex-wrap gap-gutter-xs">
+              <button type="button" data-plate="48-291-702" class="quick-plate px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm">48-291-702</button>
+              <button type="button" data-plate="81-405-303" class="quick-plate px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm">81-405-303</button>
+              <button type="button" data-plate="23-714-901" class="quick-plate px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm">23-714-901</button>
+              <button type="button" data-plate="65-118-502" class="quick-plate px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-mono text-mono-sm">65-118-502</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-col gap-gutter-sm">
+        <a id="confirmCheckBtn" href="vehicle.html?plate=48-291-702" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-md rounded-md bg-light-primary text-light-on-primary shadow-sm transition-colors duration-state-change hover:bg-light-secondary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">בדיקת פרטי הרכב</span>
+        </a>
+
+        <a href="scan.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-md rounded-md bg-light-surface text-light-primary border border-light-outline-variant transition-colors duration-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">חזרה לצילום</span>
+        </a>
+      </div>
+
+    </main>
+
+  </div>
+
+  <script>
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      let initial = params.get('plate');
+      if (!initial) {
+        try { initial = localStorage.getItem('autoscan_active_plate') || '48-291-702'; } catch (e) { initial = '48-291-702'; }
+      }
+      const input = document.getElementById('plateEditInput');
+      const display = document.getElementById('plateDisplay');
+      const hint = document.getElementById('plateEditHint');
+      const confirmBtn = document.getElementById('confirmCheckBtn');
+
+      function formatPlate(val) {
+        const d = val.replace(/\D/g, '').slice(0, 8);
+        if (d.length === 8) return `${d.slice(0,3)}-${d.slice(3,5)}-${d.slice(5)}`;
+        if (d.length === 7) return `${d.slice(0,2)}-${d.slice(2,5)}-${d.slice(5)}`;
+        return val;
+      }
+
+      function syncHref(val) {
+        const digits = val.replace(/\D/g, '');
+        if (digits.length >= 7 && digits.length <= 8) {
+          const finalPlate = formatPlate(digits);
+          confirmBtn.href = `vehicle.html?plate=${encodeURIComponent(finalPlate)}`;
+          return finalPlate;
+        }
+        return null;
+      }
+
+      input.value = initial;
+      display.textContent = initial;
+      syncHref(initial);
+
+      input.addEventListener('input', () => {
+        const formatted = formatPlate(input.value);
+        display.textContent = formatted || '---';
+        hint.className = 'font-label text-label-sm text-light-on-surface-variant';
+        hint.textContent = 'תומך בלוחיות 7 או 8 ספרות';
+        syncHref(input.value);
+      });
+
+      document.querySelectorAll('.quick-plate').forEach(btn => {
+        btn.addEventListener('click', () => {
+          input.value = btn.dataset.plate;
+          display.textContent = btn.dataset.plate;
+          syncHref(btn.dataset.plate);
+        });
+      });
+
+      confirmBtn.addEventListener('click', (e) => {
+        const finalPlate = syncHref(input.value);
+        if (!finalPlate) {
+          e.preventDefault();
+          hint.className = 'font-label text-label-sm text-light-error';
+          hint.textContent = 'נא להזין 7 או 8 ספרות תקינות';
+          return;
+        }
+        try {
+          localStorage.setItem('autoscan_active_plate', finalPlate);
+          const catalog = {
+            '48-291-702': { plate: '48-291-702', make: 'מאזדה', model: 'CX-5 Executive', year: 2022, color: 'כחול עמוק מטאלי' },
+            '81-405-303': { plate: '81-405-303', make: 'יונדאי', model: 'איוניק 5 Prestige', year: 2023, color: 'לבן פנינה' },
+            '23-714-901': { plate: '23-714-901', make: 'טויוטה', model: 'קורולה הייבריד', year: 2021, color: 'אפור כסוף' },
+            '65-118-502': { plate: '65-118-502', make: 'סקודה', model: 'אוקטביה Ambition', year: 2020, color: 'שחור מטאלי' }
+          };
+          const entry = catalog[finalPlate] || { plate: finalPlate, make: 'רכב הדגמה', model: 'דגם כללי', year: 2022, color: 'כסוף' };
+          entry.scanDate = '20.12.2026';
+          const raw = localStorage.getItem('autoscan_history');
+          const list = raw ? JSON.parse(raw) : Object.values(catalog).slice(0, 3).map(v => ({...v, scanDate: '19.12.2026'}));
+          const filtered = list.filter(item => item.plate !== finalPlate);
+          filtered.unshift(entry);
+          localStorage.setItem('autoscan_history', JSON.stringify(filtered));
+        } catch (err) {}
+      });
+    })();
+  </script>
+
+
+<script src="sw-register.js"></script>
+</body></html>

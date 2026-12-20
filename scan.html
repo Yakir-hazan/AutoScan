@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0B2545">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="AutoScan">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <title>AutoScan — סריקת רכב</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#009EBE',
+        'on-accent': '#2A2A2A',
+        'accent-container': '#DBF5FF',
+        'on-accent-container': '#004E5F',
+        'plate-yellow': '#F5C518',
+        'on-plate-yellow': '#1B1B1E',
+        'plate-blue': '#0038A8',
+        'on-plate-blue': '#FFFFFF',
+        'success': '#0F7B4D',
+        'on-success': '#FFFFFF',
+        'success-container': '#D9F5E8',
+        'on-success-container': '#074228',
+        'warning': '#A15C00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDD5',
+        'on-warning-container': '#5C3300',
+        'light-primary': '#0B2545',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001C3B',
+        'light-secondary': '#0061A2',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D1E4FF',
+        'light-on-secondary-container': '#003257',
+        'light-tertiary': '#00677D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#B3EBFF',
+        'light-on-tertiary-container': '#001F27',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F5F7FA',
+        'light-on-background': '#1B1B1E',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E3E7EE',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F7FA',
+        'light-surface-container': '#EBF0F5',
+        'light-surface-container-high': '#E0E6EE',
+        'light-surface-container-highest': '#D5DCE6',
+        'light-on-surface': '#1B1B1E',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#1B1B1E',
+        'light-inverse-on-surface': '#F2F0F3',
+        'light-inverse-primary': '#B1C7F0',
+        'light-shadow': '#0B2545',
+        'light-scrim': '#001026',
+        'dark-primary': '#B1C7F0',
+        'dark-on-primary': '#193151',
+        'dark-primary-container': '#0B2545',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#9DCAFF',
+        'dark-on-secondary': '#003257',
+        'dark-secondary-container': '#00497C',
+        'dark-on-secondary-container': '#D1E4FF',
+        'dark-tertiary': '#4CD6FB',
+        'dark-on-tertiary': '#003642',
+        'dark-tertiary-container': '#004E5F',
+        'dark-on-tertiary-container': '#B3EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1320',
+        'dark-on-background': '#E3E2E5',
+        'dark-surface': '#101A2B',
+        'dark-surface-dim': '#0B1320',
+        'dark-surface-bright': '#26334A',
+        'dark-surface-container-lowest': '#080E18',
+        'dark-surface-container-low': '#142033',
+        'dark-surface-container': '#1A2940',
+        'dark-surface-container-high': '#22334D',
+        'dark-surface-container-highest': '#2C3E5B',
+        'dark-on-surface': '#E3E2E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9098',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E3E2E5',
+        'dark-inverse-on-surface': '#1B1B1E',
+        'dark-inverse-primary': '#0B2545',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '28px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Heebo"', 'sans-serif'],
+        'headline': ['"Heebo"', 'sans-serif'],
+        'title': ['"Heebo"', 'sans-serif'],
+        'body': ['"Heebo"', 'sans-serif'],
+        'label': ['"Heebo"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-plate': ['24px', { lineHeight: '28px', letterSpacing: '1.5px', fontWeight: '700' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'scan-sweep': '1800ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'scan-sweep': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'scan-sweep': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes scanSweep {
+      0%, 100% { transform: translateY(0px); opacity: 0.7; }
+      50% { transform: translateY(84px); opacity: 1; }
+    }
+    .scan-line { animation: scanSweep 1.8s ease-in-out infinite; }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-surface font-body antialiased">
+  <div class="max-w-[390px] mx-auto min-h-[884px] flex flex-col bg-dark-background relative overflow-hidden" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Camera Preview Background -->
+    <img src="images/scan-bg.jpg" alt="תצוגת מצלמה מדומה של רכב" class="absolute inset-0 w-full h-full object-cover opacity-80">
+    <div class="absolute inset-0 bg-gradient-to-b from-dark-background/80 via-dark-background/20 to-dark-background/90"></div>
+
+    <!-- Top Contextual Bar -->
+    <header class="relative z-10 px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between">
+      <a href="index.html" aria-label="חזרה למסך הבית" class="w-10 h-10 rounded-full bg-dark-surface/80 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_forward</span>
+      </a>
+
+      <span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-surface/85 border border-dark-tertiary/40 text-dark-tertiary">
+        <span class="material-symbols-outlined text-[14px]" aria-hidden="true">science</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">מצב הדגמה אינטראקטיבי</span>
+      </span>
+
+      <button id="flashToggleBtn" type="button" aria-label="פלאש" class="w-10 h-10 rounded-full bg-dark-surface/80 border border-dark-outline-variant/60 flex items-center justify-center text-dark-on-surface">
+        <span id="flashIcon" class="material-symbols-outlined text-[20px]" aria-hidden="true">flash_off</span>
+      </button>
+    </header>
+
+    <!-- Viewfinder Center -->
+    <main class="relative z-10 flex-1 px-page-margin flex flex-col items-center justify-center gap-gutter-lg">
+      <div class="px-gutter-lg py-gutter-sm rounded-full bg-dark-surface/85 border border-dark-outline-variant/50 text-center">
+        <p id="scanInstruction" data-design-text-token="title-md" class="font-title text-title-md text-dark-on-surface">
+          כוונו את המצלמה ללוחית הרישוי
+        </p>
+      </div>
+
+      <!-- Scanning Reticle -->
+      <div class="relative w-72 h-28 rounded-lg border-2 border-dark-tertiary/80 bg-dark-background/25 flex items-center justify-center overflow-hidden">
+        <!-- Corner accents -->
+        <span class="absolute top-0 right-0 w-5 h-5 border-t-4 border-r-4 border-dark-tertiary rounded-tr-md"></span>
+        <span class="absolute top-0 left-0 w-5 h-5 border-t-4 border-l-4 border-dark-tertiary rounded-tl-md"></span>
+        <span class="absolute bottom-0 right-0 w-5 h-5 border-b-4 border-r-4 border-dark-tertiary rounded-br-md"></span>
+        <span class="absolute bottom-0 left-0 w-5 h-5 border-b-4 border-l-4 border-dark-tertiary rounded-bl-md"></span>
+
+        <!-- Animated Laser Line -->
+        <div id="scanLaser" class="scan-line absolute top-2 inset-x-3 h-0.5 bg-dark-tertiary shadow-sm"></div>
+
+        <!-- Detected Plate Preview -->
+        <div id="detectedPlateBox" class="flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-sm bg-plate-yellow text-on-plate-yellow shadow-md">
+          <span class="px-1.5 py-0.5 rounded-sm bg-plate-blue text-on-plate-blue font-mono text-label-sm">IL</span>
+          <span id="livePlateText" dir="ltr" data-design-text-token="mono-plate" class="font-mono text-mono-plate tabular-nums">48-291-702</span>
+        </div>
+      </div>
+
+      <!-- Quick Demo Switcher -->
+      <div class="flex flex-col items-center gap-gutter-xs">
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface px-gutter-md py-gutter-xs rounded-full bg-dark-surface/90">בחרו רכב להדמיית זיהוי:</span>
+        <div class="flex items-center gap-gutter-xs">
+          <button type="button" data-plate="48-291-702" class="sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-tertiary text-dark-on-tertiary font-mono text-mono-sm">48-291-702</button>
+          <button type="button" data-plate="81-405-303" class="sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface/80 text-dark-on-surface font-mono text-mono-sm border border-dark-outline-variant/50">81-405-303</button>
+          <button type="button" data-plate="23-714-901" class="sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface/80 text-dark-on-surface font-mono text-mono-sm border border-dark-outline-variant/50">23-714-901</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Camera Controls -->
+    <footer class="relative z-10 px-page-margin pb-gutter-xl pt-gutter-lg flex flex-col gap-gutter-md bg-dark-surface/90 border-t border-dark-outline-variant/40 rounded-t-xl">
+      <div class="grid grid-cols-3 items-center gap-gutter-md">
+        <!-- Gallery Upload -->
+        <label class="flex flex-col items-center gap-gutter-xs cursor-pointer text-dark-on-surface hover:text-dark-tertiary">
+          <span class="w-11 h-11 rounded-full bg-dark-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">photo_library</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">העלאה מגלריה</span>
+          <input id="galleryInput" type="file" accept="image/*" class="sr-only">
+        </label>
+
+        <!-- Shutter Capture Link -->
+        <div class="flex flex-col items-center gap-gutter-xs">
+          <a id="captureBtn" href="confirm.html?plate=48-291-702" aria-label="צילום וזיהוי לוחית" class="w-16 h-16 rounded-full bg-dark-tertiary border-4 border-dark-on-surface flex items-center justify-center shadow-md active:scale-95 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[28px] text-dark-on-tertiary" aria-hidden="true">photo_camera</span>
+          </a>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-on-surface">צילום</span>
+        </div>
+
+        <!-- Manual Entry -->
+        <a href="confirm.html?manual=1" class="flex flex-col items-center gap-gutter-xs text-dark-on-surface hover:text-dark-tertiary">
+          <span class="w-11 h-11 rounded-full bg-dark-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">keyboard</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">הזנה ידנית</span>
+        </a>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function() {
+      let selectedPlate = '48-291-702';
+      const livePlateText = document.getElementById('livePlateText');
+      const instruction = document.getElementById('scanInstruction');
+      const flashBtn = document.getElementById('flashToggleBtn');
+      const flashIcon = document.getElementById('flashIcon');
+      const captureBtn = document.getElementById('captureBtn');
+      let flashOn = false;
+
+      flashBtn.addEventListener('click', () => {
+        flashOn = !flashOn;
+        flashIcon.textContent = flashOn ? 'flash_on' : 'flash_off';
+      });
+
+      document.querySelectorAll('.sim-plate-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedPlate = btn.dataset.plate;
+          livePlateText.textContent = selectedPlate;
+          captureBtn.href = `confirm.html?plate=${encodeURIComponent(selectedPlate)}`;
+          document.querySelectorAll('.sim-plate-btn').forEach(b => {
+            b.className = b === btn
+              ? 'sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-tertiary text-dark-on-tertiary font-mono text-mono-sm'
+              : 'sim-plate-btn px-gutter-md py-gutter-xs rounded-full bg-dark-surface/80 text-dark-on-surface font-mono text-mono-sm border border-dark-outline-variant/50';
+          });
+        });
+      });
+
+      captureBtn.addEventListener('click', () => {
+        try { localStorage.setItem('autoscan_active_plate', selectedPlate); } catch (e) {}
+      });
+
+      document.getElementById('galleryInput').addEventListener('change', () => {
+        instruction.textContent = 'תמונה נטענה! לחצו על כפתור הצילום להמשך';
+        try { localStorage.setItem('autoscan_active_plate', selectedPlate); } catch (e) {}
+      });
+    })();
+  </script>
+
+
+<script src="sw-register.js"></script>
+</body></html>
