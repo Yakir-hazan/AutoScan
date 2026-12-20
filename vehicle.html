@@ -212,6 +212,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm overflow-hidden">
         <div class="relative h-44 bg-light-surface-container-low">
           <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-light-primary to-light-secondary"><span class="material-symbols-outlined text-white/90 text-[72px]" aria-hidden="true">directions_car</span></div>
+          <img id="carImg" hidden alt="תמונה להמחשה של דגם הרכב" class="absolute inset-0 w-full h-full object-cover">
+          <div id="imgCredit" hidden class="absolute bottom-0 inset-x-0 px-gutter-md py-gutter-xs bg-black/55 text-white font-label text-[10px] leading-snug"></div>
           <div class="absolute top-gutter-md right-gutter-md">
             <span id="licenseBadge" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success-container text-on-success-container shadow-sm">
               <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span>
@@ -225,8 +227,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <h2 id="carTitle" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary">מאזדה CX-5</h2>
             <p id="carSubtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">דגם Executive • שנת 2022</p>
           </div>
-          <div class="px-gutter-md py-gutter-xs rounded-sm bg-plate-yellow border border-light-primary text-on-plate-yellow">
-            <span id="carPlate" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums">—</span>
+          <div class="shrink-0 px-gutter-md py-gutter-xs rounded-sm bg-plate-yellow border border-light-primary text-on-plate-yellow">
+            <span id="carPlate" dir="ltr" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums whitespace-nowrap">—</span>
           </div>
         </div>
       </section>
@@ -357,6 +359,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     $('specValidUntil').className = 'font-mono text-mono-sm text-right tabular-nums ' + s[3];
     $('specLastTest').textContent = A.fmtDate(v.lastTest);
     A.addHistory(v);
+    A.findImage(v).then(im => {
+      if (!im) return;
+      const img = $('carImg');
+      img.onload = () => {
+        img.hidden = false;
+        const c = $('imgCredit');
+        c.textContent = 'תמונה להמחשה בלבד (דגם, לא הרכב עצמו) • ' + [im.author, im.license, 'Wikimedia Commons'].filter(Boolean).join(' • ');
+        c.hidden = false;
+      };
+      img.onerror = () => { img.hidden = true; };
+      img.src = im.url;
+    });
   });
 })();
 </script>

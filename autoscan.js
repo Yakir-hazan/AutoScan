@@ -110,6 +110,52 @@
     return out;
   };
 
+
+  /* ---------- illustrative model photo (Wikimedia Commons) ---------- */
+  const MAKES = { 'מרצדס':'Mercedes-Benz','טויוטה':'Toyota','יונדאי':'Hyundai','קיה':'Kia','מאזדה':'Mazda','סקודה':'Skoda','פולקסווגן':'Volkswagen','פולקסוואגן':'Volkswagen','סיאט':'SEAT','קופרה':'Cupra','אאודי':'Audi','ב.מ.וו':'BMW','במוו':'BMW','bmw':'BMW','ניסאן':'Nissan','הונדה':'Honda','סוזוקי':'Suzuki','מיצובישי':'Mitsubishi','סובארו':'Subaru','שברולט':'Chevrolet','פורד':'Ford','אופל':'Opel','פיג\'ו':'Peugeot','סיטרואן':'Citroen','רנו':'Renault','דאצ\'יה':'Dacia','פיאט':'Fiat','וולוו':'Volvo','לקסוס':'Lexus','טסלה':'Tesla','מיני':'Mini','ג\'יפ':'Jeep','לנד רובר':'Land Rover','פורשה':'Porsche','ג\'נסיס':'Genesis','אלפא רומאו':'Alfa Romeo','אם ג\'י':'MG','mg':'MG','בי וי די':'BYD','byd':'BYD','צ\'רי':'Chery','ג\'ילי':'Geely','סאנגיונג':'SsangYong','איסוזו':'Isuzu','מקסוס':'Maxus','אינפיניטי':'Infiniti','דודג\'':'Dodge','קרייזלר':'Chrysler','קדילק':'Cadillac','ג\'אגואר':'Jaguar','סמארט':'Smart','לינק':'Lynk' };
+  const BAD = /interior|engine|dashboard|cockpit|seat|steering|wheel|logo|badge|emblem|trunk|console|headlight|taillight|rear lamp|diagram|drawing|brochure|ambulance|police|taxi|racing|crash|wreck|burn|damage/i;
+  A.makeEn = heb => {
+    const s = String(heb || '').toLowerCase().replace(/[׳’]/g, "'");
+    for (const k of Object.keys(MAKES)) if (s.indexOf(k.toLowerCase()) === 0 || s.indexOf(' ' + k.toLowerCase()) > -1) return MAKES[k];
+    return '';
+  };
+  function modelWords(model) {
+    const t = String(model || '').replace(/[()]/g, ' ').split(/\s+/).filter(Boolean);
+    const out = [];
+    for (const w of t) { if (out.length && /^\d{3,}$/.test(w)) break; out.push(w); if (out.length === 2) break; }
+    return out;
+  }
+  async function commons(q) {
+    const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=' +
+      encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=800';
+    const j = await getJSON(url, 8000);
+    const pages = j && j.query && j.query.pages ? Object.values(j.query.pages) : [];
+    pages.sort((a, b) => (a.index || 0) - (b.index || 0));
+    for (const p of pages) {
+      const i = p.imageinfo && p.imageinfo[0];
+      if (!i || i.mime !== 'image/jpeg' || !i.thumburl || (i.width || 0) < 800) continue;
+      if (BAD.test(p.title || '')) continue;
+      const md = i.extmetadata || {};
+      const strip = s => String(s || '').replace(/<[^>]*>/g, '').trim();
+      return { url: i.thumburl, author: strip(md.Artist && md.Artist.value).slice(0, 60), license: strip(md.LicenseShortName && md.LicenseShortName.value), page: i.descriptionurl || '' };
+    }
+    return null;
+  }
+  A.findImage = async function (v) {
+    const make = A.makeEn(v.make);
+    const words = modelWords(v.model);
+    if (!make || !words.length) return null;
+    const key = 'autoscan_img_' + make + '_' + words.join('_');
+    try { const c = localStorage.getItem(key); if (c !== null) return c ? JSON.parse(c) : null; } catch (e) {}
+    let res = null;
+    try {
+      res = await commons(make + ' ' + words.join(' '));
+      if (!res && words.length > 1) res = await commons(make + ' ' + words[0]);
+    } catch (e) { return null; } // network problem: don't cache a miss
+    try { localStorage.setItem(key, res ? JSON.stringify(res) : ''); } catch (e) {}
+    return res;
+  };
+
   /* ---------- page state helper (loading / not found / error) ---------- */
   A.run = async function (render) {
     const st = document.getElementById('pageState');
