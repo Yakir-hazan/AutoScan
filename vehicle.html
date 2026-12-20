@@ -365,7 +365,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       img.onload = () => {
         img.hidden = false;
         const c = $('imgCredit');
-        c.textContent = 'תמונה להמחשה בלבד (דגם, לא הרכב עצמו) • ' + [im.author, im.license, 'Wikimedia Commons'].filter(Boolean).join(' • ');
+        c.innerHTML = '<div>תמונה להמחשה בלבד — דגם, לא הרכב עצמו</div><div dir="ltr">' + A.esc([im.author, im.license, 'Wikimedia Commons'].filter(Boolean).join(' • ')) + '</div>';
         c.hidden = false;
       };
       img.onerror = () => { img.hidden = true; };

@@ -1,4 +1,4 @@
-const VERSION = 'autoscan-v3';
+const VERSION = 'autoscan-v4';
 const CORE = ['index.html','scan.html','confirm.html','vehicle.html','vehicle-history.html','checks.html','scans.html','settings.html','manifest.json','sw-register.js','autoscan.js','images/hero.jpg','images/scan-bg.jpg','images/vehicle.jpg','icons/icon-192.png','icons/icon-512.png','icons/icon-180.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== VERSION).map(n => caches.delete(n)))).then(() => self.clients.claim())); });

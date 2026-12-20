@@ -125,35 +125,115 @@
     for (const w of t) { if (out.length && /^\d{3,}$/.test(w)) break; out.push(w); if (out.length === 2) break; }
     return out;
   }
+  /* ---- colour verification: registry colour (Hebrew) vs. the photo's dominant colour ---- */
+  A.colorGroup = heb => {
+    const s = String(heb || '');
+    if (/שחור/.test(s)) return 'black';
+    if (/לבן|שנהב/.test(s)) return 'white';
+    if (/אפור|כסוף|כסף|טיטניום|גרפיט|פלדה|מטל/.test(s)) return 'gray';
+    if (/כחול|תכלת|טורקיז/.test(s)) return 'blue';
+    if (/אדום|בורדו|ורוד/.test(s)) return 'red';
+    if (/צהוב|זהב/.test(s)) return 'yellow';
+    if (/כתום/.test(s)) return 'orange';
+    if (/ירוק|זית/.test(s)) return 'green';
+    if (/חום|בז|ברונזה|קפה/.test(s)) return 'brown';
+    return null;
+  };
+  const COLOR_EN = { black: 'black', white: 'white', gray: 'silver', blue: 'blue', red: 'red', yellow: 'yellow', orange: 'orange', green: 'green', brown: 'brown' };
+  // rgba: flat Uint8 array. Returns share of pixels per colour category.
+  A.colorShares = rgba => {
+    const c = { black: 0, white: 0, gray: 0, red: 0, orange: 0, yellow: 0, green: 0, blue: 0, brown: 0, other: 0 };
+    let n = 0;
+    for (let k = 0; k < rgba.length; k += 4) {
+      const r = rgba[k] / 255, g = rgba[k + 1] / 255, b = rgba[k + 2] / 255;
+      const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+      const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+      n++;
+      if (l < 0.16 || (l < 0.3 && s < 0.25)) { c.black++; continue; }
+      if (l > 0.82 && s < 0.25) { c.white++; continue; }
+      if (s < 0.2) { c.gray++; continue; }
+      let h = 0;
+      if (d) { if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; if (h < 0) h += 360; }
+      if (h < 15 || h >= 340) c.red++;
+      else if (h < 40) { if (l < 0.4) c.brown++; else c.orange++; }
+      else if (h < 70) c.yellow++;
+      else if (h < 170) c.green++;
+      else if (h < 260) c.blue++;
+      else c.other++;
+    }
+    if (n) for (const k in c) c[k] /= n;
+    return c;
+  };
+  const NEED = { black: 0.45, white: 0.35, gray: 0.30, red: 0.2, orange: 0.2, yellow: 0.2, green: 0.2, blue: 0.2, brown: 0.2 };
+  A.colorScore = (shares, group) => {
+    if (!group) return 1;
+    let v = shares[group] || 0;
+    if (group === 'brown') v += (shares.orange || 0) * 0.5;
+    if (group === 'black' && ((shares.red || 0) + (shares.yellow || 0) + (shares.blue || 0) + (shares.green || 0) + (shares.orange || 0)) > 0.25) return 0;
+    return v / NEED[group];
+  };
+  function analyze(url, group) {
+    return new Promise((resolve, reject) => {
+      const im = new Image(); im.crossOrigin = 'anonymous';
+      const t = setTimeout(() => reject(new Error('timeout')), 9000);
+      im.onload = () => {
+        clearTimeout(t);
+        try {
+          const w = 64, h = 36, cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+          const cx = cv.getContext('2d');
+          const sx = im.naturalWidth * 0.2, sy = im.naturalHeight * 0.3;
+          cx.drawImage(im, sx, sy, im.naturalWidth * 0.6, im.naturalHeight * 0.5, 0, 0, w, h);
+          resolve(A.colorScore(A.colorShares(cx.getImageData(0, 0, w, h).data), group));
+        } catch (e) { reject(e); }
+      };
+      im.onerror = () => { clearTimeout(t); reject(new Error('load')); };
+      im.src = url;
+    });
+  }
+  const BAD2 = /concept|prototype|motor ?show|auto ?show|salon|expo|exhibit|iaa|geneva|frankfurt|paris|tokyo|detroit|museum|model car|toy|scale|lego|tuning|wrap|camouflage|spy/i;
   async function commons(q) {
-    const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=' +
-      encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=800';
+    const url = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=25&gsrsearch=' +
+      encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|mime|size|extmetadata&iiurlwidth=640';
     const j = await getJSON(url, 8000);
     const pages = j && j.query && j.query.pages ? Object.values(j.query.pages) : [];
     pages.sort((a, b) => (a.index || 0) - (b.index || 0));
+    const out = [];
+    const strip = s => String(s || '').replace(/<[^>]*>/g, '').trim();
     for (const p of pages) {
       const i = p.imageinfo && p.imageinfo[0];
       if (!i || i.mime !== 'image/jpeg' || !i.thumburl || (i.width || 0) < 800) continue;
-      if (BAD.test(p.title || '')) continue;
+      if (BAD.test(p.title || '') || BAD2.test(p.title || '')) continue;
       const md = i.extmetadata || {};
-      const strip = s => String(s || '').replace(/<[^>]*>/g, '').trim();
-      return { url: i.thumburl, author: strip(md.Artist && md.Artist.value).slice(0, 60), license: strip(md.LicenseShortName && md.LicenseShortName.value), page: i.descriptionurl || '' };
+      if (BAD2.test(strip(md.ImageDescription && md.ImageDescription.value))) continue;
+      out.push({ url: i.thumburl, author: strip(md.Artist && md.Artist.value).slice(0, 60), license: strip(md.LicenseShortName && md.LicenseShortName.value) });
     }
-    return null;
+    return out;
   }
   A.findImage = async function (v) {
     const make = A.makeEn(v.make);
     const words = modelWords(v.model);
     if (!make || !words.length) return null;
-    const key = 'autoscan_img_' + make + '_' + words.join('_');
+    const group = A.colorGroup(v.color);
+    const key = 'autoscan_img2_' + make + '_' + words.join('_') + '_' + (group || 'any');
     try { const c = localStorage.getItem(key); if (c !== null) return c ? JSON.parse(c) : null; } catch (e) {}
-    let res = null;
+    const base = make + ' ' + words.join(' ');
+    let pool = [];
     try {
-      res = await commons(make + ' ' + words.join(' '));
-      if (!res && words.length > 1) res = await commons(make + ' ' + words[0]);
-    } catch (e) { return null; } // network problem: don't cache a miss
-    try { localStorage.setItem(key, res ? JSON.stringify(res) : ''); } catch (e) {}
-    return res;
+      const qs = group ? [base + ' ' + COLOR_EN[group], base] : [base];
+      for (const q of qs) pool = pool.concat(await commons(q));
+      if (!pool.length && words.length > 1) pool = await commons(make + ' ' + words[0]);
+    } catch (e) { return null; } // network problem: don't cache
+    const seen = new Set(); pool = pool.filter(x => !seen.has(x.url) && seen.add(x.url)).slice(0, 8);
+    let best = null, fatal = false;
+    for (const cand of pool) {
+      try {
+        const sc = await analyze(cand.url, group);
+        if (sc >= 1) { best = cand; break; }
+      } catch (e) { if (!/load|timeout/.test(e.message)) { fatal = true; break; } }
+    }
+    if (fatal) return null; // cannot verify colour (canvas blocked): show nothing rather than a wrong colour
+    try { localStorage.setItem(key, best ? JSON.stringify(best) : ''); } catch (e) {}
+    return best;
   };
 
   /* ---------- page state helper (loading / not found / error) ---------- */
