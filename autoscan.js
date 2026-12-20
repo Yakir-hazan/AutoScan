@@ -236,6 +236,51 @@
     return best;
   };
 
+
+  /* ---------- importer new-car price list (Ministry of Transport open data) ---------- */
+  const R_PRICES = '39f455bf-6db0-4926-859d-017f34eacbcb';
+  async function ckan(resource, p) {
+    const qs = new URLSearchParams({ resource_id: resource, limit: String(p.limit || 50) });
+    if (p.q) qs.set('q', p.q);
+    if (p.filters) qs.set('filters', JSON.stringify(p.filters));
+    if (p.sort) qs.set('sort', p.sort);
+    let data;
+    try { data = await getJSON(API + '?' + qs.toString(), 8000); }
+    catch (e) { data = await getJSON('/api/ckan?' + qs.toString(), 12000); }
+    return (data && data.result && data.result.records) || [];
+  }
+  A.findPrices = async function (v) {
+    const ck = 'autoscan_price_' + A.digits(v.plate);
+    try { const c = sessionStorage.getItem(ck); if (c) return JSON.parse(c); } catch (e) {}
+    const year = Number(v.year) || null;
+    const words = String(v.model || '').split(/\s+/).filter(Boolean);
+    const first = words[0] || '';
+    let rows = [], tier = 0;
+    if (v.modelCode && year) { rows = await ckan(R_PRICES, { filters: { degem_nm: v.modelCode, shnat_yitzur: year }, limit: 50 }); tier = 1; }
+    if (!rows.length && first && year) { rows = await ckan(R_PRICES, { q: first, filters: { shnat_yitzur: year }, limit: 100 }); tier = 2; }
+    if (!rows.length && first) { rows = await ckan(R_PRICES, { q: first, sort: 'shnat_yitzur desc', limit: 100 }); tier = 3; }
+    if (tier > 1 && rows.length) {
+      const mh = String(v.make || '').split(/\s+/)[0].toLowerCase();
+      const me = (A.makeEn(v.make) || '').split(/[\s-]+/)[0].toLowerCase();
+      const byMake = rows.filter(r => { const t = String(r.tozeret_nm || '').toLowerCase(); return (mh && t.indexOf(mh) > -1) || (me && t.indexOf(me) > -1); });
+      if (byMake.length) rows = byMake;
+      if (tier === 3) { const top = Math.max.apply(null, rows.map(r => Number(r.shnat_yitzur) || 0)); rows = rows.filter(r => (Number(r.shnat_yitzur) || 0) === top); }
+      const ws = words.filter(w => w.length >= 3).map(w => w.toLowerCase());
+      const score = r => { const t = (String(r.kinuy_mishari || '') + ' ' + String(r.degem_nm || '')).toLowerCase(); return ws.filter(w => t.indexOf(w) > -1).length; };
+      const best = Math.max.apply(null, rows.map(score));
+      if (best > 0) rows = rows.filter(r => score(r) === best);
+    }
+    const seen = new Set();
+    const out = rows.map(r => ({ importer: clean(r.shem_yevuan), trim: clean(r.degem_nm), name: clean(r.kinuy_mishari), year: clean(r.shnat_yitzur), price: Number(r.mehir) }))
+      .filter(r => r.price > 0)
+      .filter(r => { const k = r.trim + '|' + r.price + '|' + r.year; if (seen.has(k)) return false; seen.add(k); return true; })
+      .sort((a, b) => a.price - b.price).slice(0, 8);
+    const res = { rows: out, tier: out.length ? tier : 0 };
+    try { sessionStorage.setItem(ck, JSON.stringify(res)); } catch (e) {}
+    return res;
+  };
+  A.fmtPrice = n => '₪' + Math.round(n).toLocaleString('he-IL');
+
   /* ---------- page state helper (loading / not found / error) ---------- */
   A.run = async function (render) {
     const st = document.getElementById('pageState');

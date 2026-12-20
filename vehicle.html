@@ -294,6 +294,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         </div>
       </section>
 
+      <section id="priceCard" class="bg-light-surface rounded-lg border border-light-outline-variant/60 shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-secondary text-[20px]" aria-hidden="true">payments</span>
+          <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">מחירון</h3>
+        </div>
+        <div id="priceBody" class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">טוענים מחירים…</div>
+        <a href="https://www.gov.il/apps/mot/carlistprice/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-light-surface-container text-light-primary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+          <span>שווי רכב משומש — מחירון העם</span>
+        </a>
+      </section>
+
       <p class="font-label text-label-sm text-light-on-surface-variant text-center">מקור הנתונים: מאגר כלי הרכב של משרד התחבורה (data.gov.il)</p>
       <!-- Save Notice -->
       <div class="flex items-center justify-between gap-gutter-md bg-light-surface-container rounded-md p-gutter-md">
@@ -339,6 +351,20 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     expired:  ['bg-light-error-container text-light-on-error-container', 'error', 'הרישוי פג תוקף', 'text-light-error'],
     unknown:  ['bg-light-surface-container text-light-on-surface-variant', 'help', 'תוקף לא ידוע', 'text-light-on-surface']
   };
+
+  function renderPrices(p) {
+    const el = $('priceBody');
+    const note = t => '<p class="font-label text-label-sm text-light-on-surface-variant">' + t + '</p>';
+    if (p === null) { el.innerHTML = note('לא הצלחנו לטעון את המחירון כרגע.'); return; }
+    if (!p.rows.length) { el.innerHTML = note('לא נמצא מחיר יבואן לדגם זה במאגר. לשווי רכב משומש אפשר להשתמש במחירון העם.'); return; }
+    const head = p.tier === 1 ? 'מחיר יבואן לרכב חדש — הדגם שלך' : p.tier === 2 ? 'מחירי יבואן לרכב חדש — דגמים דומים בשנת הדגם' : 'לא נמצאו מחירים לשנת הדגם. מוצגים מחירי יבואן לדגמים דומים משנה אחרת (לא הרכב שלך)';
+    el.innerHTML = '<p class="font-label text-label-lg text-light-on-surface">' + head + '</p>' +
+      p.rows.map(r => '<div class="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/40 pt-gutter-sm">' +
+        '<div class="flex flex-col"><span class="font-title text-title-md text-light-on-surface">' + A.esc(r.name || r.trim) + '</span>' +
+        '<span class="font-label text-label-sm text-light-on-surface-variant">' + A.esc([r.name ? r.trim : '', r.year, r.importer].filter(Boolean).join(' • ')) + '</span></div>' +
+        '<span dir="ltr" class="font-mono text-mono-sm text-light-primary tabular-nums whitespace-nowrap">' + A.fmtPrice(r.price) + '</span></div>').join('') +
+      note('מחיר מחירון של היבואן לרכב חדש בלבד. זה אינו שווי שוק של רכב משומש, ואינו כולל הנחות או אביזרים.');
+  }
   A.run((v, plate) => {
     const s = STY[A.licenseStatus(v.tokef).key];
     $('licenseBadge').className = 'inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full shadow-sm ' + s[0];
@@ -359,6 +385,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     $('specValidUntil').className = 'font-mono text-mono-sm text-right tabular-nums ' + s[3];
     $('specLastTest').textContent = A.fmtDate(v.lastTest);
     A.addHistory(v);
+    A.findPrices(v).then(renderPrices).catch(() => renderPrices(null));
     A.findImage(v).then(im => {
       if (!im) return;
       const img = $('carImg');
