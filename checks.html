@@ -311,6 +311,33 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     else t = 'רישיון הרכב בתוקף עד ' + A.fmtDate(v.tokef) + ' (נותרו ' + st.days + ' ימים).';
     if (v.lastTest) t += ' טסט אחרון: ' + A.fmtDate(v.lastTest) + '.';
     $('alertLicenseText').textContent = t;
+    const rb = $('recallBadge'), rd = $('recallDesc'), ri = $('recallIcon'), rbx = $('recallIconBox');
+    rb.textContent = 'בודקים…';
+    rd.textContent = 'בודקים קריאות שירות פתוחות במאגר משרד התחבורה…';
+    A.findRecalls(v.plate).then(list => {
+      if (!list.length) {
+        rb.className = 'inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm ' + B.valid[0];
+        rb.textContent = 'אין קריאות פתוחות';
+        rbx.className = 'w-9 h-9 rounded-full bg-success-container text-on-success-container flex items-center justify-center';
+        ri.textContent = 'check_circle';
+        rd.textContent = 'לא נמצאו קריאות שירות פתוחות לרכב במאגר משרד התחבורה. המאגר עשוי להתעדכן באיחור.';
+        return;
+      }
+      rb.className = 'inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-sm ' + B.expired[0];
+      rb.textContent = list.length === 1 ? 'קריאה פתוחה אחת' : list.length + ' קריאות פתוחות';
+      rbx.className = 'w-9 h-9 rounded-full bg-light-error-container text-light-on-error-container flex items-center justify-center';
+      ri.textContent = 'warning';
+      rd.innerHTML = '<span class="block mb-gutter-sm">יש קריאות שירות שטרם בוצעו. מומלץ לפנות ליבואן או למוסך מורשה (הטיפול ללא עלות).</span>' +
+        list.map(r => {
+          const od = A.parseDate(r.opened);
+          return '<span class="block border-t border-light-outline-variant/40 pt-gutter-sm mt-gutter-sm"><span class="block font-label text-label-lg text-light-on-surface">' +
+            A.esc([r.type, r.category].filter(Boolean).join(' • ') || 'קריאת שירות') + '</span><span class="block">' + A.esc(r.desc || '—') +
+            '</span><span class="block font-label text-label-sm">' + (od ? 'נפתחה ב-' + A.fmtDate(od) : '') + (r.id ? (od ? ' • ' : '') + 'מס׳ ' + A.esc(r.id) : '') + '</span></span>';
+        }).join('');
+    }).catch(() => {
+      rb.textContent = 'לא ניתן לבדוק';
+      rd.textContent = 'לא הצלחנו לבדוק קריאות שירות כרגע. נסו שוב מאוחר יותר או בדקו באתר משרד התחבורה.';
+    });
   });
 })();
 </script>

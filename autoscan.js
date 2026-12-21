@@ -279,6 +279,16 @@
     try { sessionStorage.setItem(ck, JSON.stringify(res)); } catch (e) {}
     return res;
   };
+
+  /* ---------- open recalls (dataset lists only vehicles whose recall was NOT yet performed) ---------- */
+  A.findRecalls = async function (plate) {
+    const d = A.digits(plate), ck = 'autoscan_recall_' + d;
+    try { const c = sessionStorage.getItem(ck); if (c) return JSON.parse(c); } catch (e) {}
+    const rows = await ckan('36bf1404-0be4-49d2-82dc-2f1ead4a8b93', { filters: { MISPAR_RECHEV: Number(d) }, limit: 50 });
+    const out = rows.map(r => ({ id: clean(r.RECALL_ID), type: clean(r.SUG_RECALL), category: clean(r.SUG_TAKALA), desc: clean(r.TEUR_TAKALA), opened: clean(r.TAARICH_PTICHA) }));
+    try { sessionStorage.setItem(ck, JSON.stringify(out)); } catch (e) {}
+    return out;
+  };
   A.fmtPrice = n => '₪' + Math.round(n).toLocaleString('he-IL');
 
   /* ---------- page state helper (loading / not found / error) ---------- */

@@ -1,7 +1,8 @@
 // Vercel proxy for whitelisted data.gov.il datastore queries (fallback when the browser can't reach data.gov.il).
 const ALLOWED = new Set([
   '053cea08-09bc-40ec-8f7a-156f0677aff3', // vehicle registry
-  '39f455bf-6db0-4926-859d-017f34eacbcb'  // importer new-car price lists
+  '39f455bf-6db0-4926-859d-017f34eacbcb', // importer new-car price lists
+  '36bf1404-0be4-49d2-82dc-2f1ead4a8b93'  // vehicles with open (not performed) recalls
 ]);
 
 module.exports = async (req, res) => {
