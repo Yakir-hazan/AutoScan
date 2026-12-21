@@ -300,7 +300,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-primary">מחירון</h3>
         </div>
         <div id="priceBody" class="flex flex-col gap-gutter-sm font-body text-body-md text-light-on-surface-variant">טוענים מחירים…</div>
-        <a href="https://www.gov.il/apps/mot/carlistprice/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-light-surface-container text-light-primary font-label text-label-lg">
+        <a id="usedPriceBtn" href="https://www.gov.il/apps/mot/carlistprice/" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-light-surface-container text-light-primary font-label text-label-lg">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
           <span>שווי רכב משומש — מחירון העם</span>
         </a>
@@ -352,11 +352,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     unknown:  ['bg-light-surface-container text-light-on-surface-variant', 'help', 'תוקף לא ידוע', 'text-light-on-surface']
   };
 
-  function renderPrices(p) {
+  function renderPrices(p, v) {
     const el = $('priceBody');
     const note = t => '<p class="font-label text-label-sm text-light-on-surface-variant">' + t + '</p>';
     if (p === null) { el.innerHTML = note('לא הצלחנו לטעון את המחירון כרגע.'); return; }
     if (!p.rows.length) { el.innerHTML = note('לא נמצא מחיר יבואן לדגם זה במאגר. לשווי רכב משומש אפשר להשתמש במחירון העם.'); return; }
+    const age = new Date().getFullYear() - (Number(v && v.year) || new Date().getFullYear());
+    if (age >= 3) {
+      const ps = p.rows.map(r => r.price), lo = Math.min.apply(null, ps), hi = Math.max.apply(null, ps);
+      const yr = (p.rows[0] && p.rows[0].year) || (v && v.year) || '';
+      el.innerHTML = '<p class="font-label text-label-lg text-light-on-surface">שווי הרכב כיום נמוך משמעותית ממחיר הרכב החדש</p>' +
+        '<div class="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/40 pt-gutter-sm">' +
+        '<span class="font-label text-label-sm text-light-on-surface-variant">מחיר יבואן ברכב חדש, שנת ' + A.esc(yr) + ' (היסטורי בלבד)</span>' +
+        '<span dir="ltr" class="font-mono text-mono-sm text-light-on-surface-variant tabular-nums whitespace-nowrap">' + (lo === hi ? A.fmtPrice(lo) : A.fmtPrice(lo) + ' – ' + A.fmtPrice(hi)) + '</span></div>' +
+        note('רכב בן ' + age + ' שנים נמכר היום במחיר שונה לגמרי, לפי קילומטראז׳, מצב ויד. לשווי שוק עדכני השתמשו במחירון העם.');
+      const b = $('usedPriceBtn'); b.className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg';
+      return;
+    }
     const head = p.tier === 1 ? 'מחיר יבואן לרכב חדש — הדגם שלך' : p.tier === 2 ? 'מחירי יבואן לרכב חדש — דגמים דומים בשנת הדגם' : 'לא נמצאו מחירים לשנת הדגם. מוצגים מחירי יבואן לדגמים דומים משנה אחרת (לא הרכב שלך)';
     el.innerHTML = '<p class="font-label text-label-lg text-light-on-surface">' + head + '</p>' +
       p.rows.map(r => '<div class="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/40 pt-gutter-sm">' +
@@ -385,7 +397,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     $('specValidUntil').className = 'font-mono text-mono-sm text-right tabular-nums ' + s[3];
     $('specLastTest').textContent = A.fmtDate(v.lastTest);
     A.addHistory(v);
-    A.findPrices(v).then(renderPrices).catch(() => renderPrices(null));
+    A.findPrices(v).then(p => renderPrices(p, v)).catch(() => renderPrices(null, v));
     A.findImage(v).then(im => {
       if (!im) return;
       const img = $('carImg');
