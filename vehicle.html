@@ -352,6 +352,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     unknown:  ['bg-light-surface-container text-light-on-surface-variant', 'help', 'תוקף לא ידוע', 'text-light-on-surface']
   };
 
+
+  function renderUsed(v) {
+    const age = new Date().getFullYear() - (Number(v.year) || new Date().getFullYear());
+    const rows = [['קוד דגם', v.modelCode], ['יצרן', v.make], ['דגם', v.model], ['עלייה לכביש', v.firstOnRoad ? String(v.firstOnRoad.getFullYear()) : v.year], ['רמת גימור', v.trim]].filter(r => r[1]);
+    $('priceBody').innerHTML =
+      '<p class="font-label text-label-lg text-light-on-surface">שווי רכב בן ' + age + ' שנים</p>' +
+      '<p class="font-body text-body-md text-light-on-surface-variant">אין מקור פתוח שמחשב שווי של רכב משומש, ולכן איננו מציגים מספר שאי אפשר לסמוך עליו. את השווי אפשר לקבל במחירון העם של משרד התחבורה. הזינו שם את הפרטים האלה:</p>' +
+      rows.map(r => '<div class="flex items-center justify-between gap-gutter-md border-t border-light-outline-variant/40 pt-gutter-sm"><span class="font-label text-label-sm text-light-on-surface-variant">' + r[0] + '</span><span dir="ltr" class="font-mono text-mono-sm text-light-on-surface tabular-nums">' + A.esc(r[1]) + '</span></div>').join('') +
+      '<p class="font-label text-label-sm text-light-on-surface-variant">תיבת הילוכים ונפח מנוע לא מופיעים במאגר שלנו, והם נדרשים בטופס.</p>';
+    $('usedPriceBtn').className = 'inline-flex items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-md rounded-md bg-light-primary text-light-on-primary font-label text-label-lg';
+  }
   function renderPrices(p, v) {
     const el = $('priceBody');
     const note = t => '<p class="font-label text-label-sm text-light-on-surface-variant">' + t + '</p>';
@@ -397,7 +408,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     $('specValidUntil').className = 'font-mono text-mono-sm text-right tabular-nums ' + s[3];
     $('specLastTest').textContent = A.fmtDate(v.lastTest);
     A.addHistory(v);
-    A.findPrices(v).then(p => renderPrices(p, v)).catch(() => renderPrices(null, v));
+    if (new Date().getFullYear() - (Number(v.year) || new Date().getFullYear()) >= 3) renderUsed(v);
+    else A.findPrices(v).then(p => renderPrices(p, v)).catch(() => renderPrices(null, v));
     A.findImage(v).then(im => {
       if (!im) return;
       const img = $('carImg');
